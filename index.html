@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои расходы</title>
+</head>
+<body>
+    <h3>Пользователь: {{ username }} (<a href="/">Выйти</a>)</h3>
+
+    <h4>Аналитика</h4>
+    <p>Неделя: факт {{ analytics.week.total }}, средний {{ analytics.week.avg }}</p>
+    <p>Месяц: факт {{ analytics.month.total }}, средний {{ analytics.month.avg }}</p>
+    <p>Год: факт {{ analytics.year.total }}, средний {{ analytics.year.avg }}</p>
+
+    <h4>Добавить расход</h4>
+    <form method="POST">
+        <input type="hidden" name="user_id" value="{{ user_id }}">
+        <input type="text" name="title" placeholder="Название" required>
+        <input type="number" name="amount" placeholder="Сумма" required>
+        <input type="date" name="expense_date" value="{{ today }}" required>
+        <button type="submit" name="action" value="add_expense">Добавить</button>
+    </form>
+
+    <h4>Все расходы</h4>
+    <table border="1">
+        <tr>
+            <th>Название</th>
+            <th>Сумма</th>
+            <th>Дата</th>
+        </tr>
+        {% for item in expenses %}
+        <tr>
+            <td>{{ item[0] }}</td>
+            <td>{{ item[1] }}</td>
+            <td>{{ item[2] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
