@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход и регистрация</title>
+</head>
+<body>
+    <h2>Учет расходов</h2>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <p><input type="text" name="username" placeholder="Логин" required></p>
+        <p><input type="password" name="password" placeholder="Пароль" required></p>
+        <button type="submit" name="action" value="login">Войти</button>
+        <button type="submit" name="action" value="register">Регистрация</button>
+    </form>
+</body>
+</html>

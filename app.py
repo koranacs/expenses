@@ -123,3 +123,4 @@ def home():
                     return show_main_page(user_id)
 
     return render_template('index.html', error=error)
+app.run()
